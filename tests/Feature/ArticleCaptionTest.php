@@ -94,6 +94,17 @@ class ArticleCaptionTest extends TestCase
         $this->assertDatabaseMissing('articles', ['title' => 'Artikel Panjang']);
     }
 
+    public function test_figure_di_body_tetap_tampil(): void
+    {
+        $article = Article::factory()->create([
+            'body' => '<figure class="article-figure ql-image-caption"><img src="/storage/articles/a.jpg" alt=""><figcaption>Foto kegiatan — Foto : Eki</figcaption></figure><p>Isi.</p>',
+        ]);
+
+        $this->get(route('articles.show', $article))
+            ->assertOk()
+            ->assertSee('<figcaption>Foto kegiatan — Foto : Eki</figcaption>', false);
+    }
+
     public function test_edit_mempertahankan_keterangan(): void
     {
         $article = Article::factory()->create(['featured_image_caption' => 'Keterangan lama']);

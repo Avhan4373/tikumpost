@@ -108,6 +108,93 @@
     pointer-events: none;
 }
 
+.rich-editor .ql-editor figure.ql-image-caption {
+    margin: 1.25rem 0;
+}
+
+.rich-editor .ql-editor figure.ql-image-caption img {
+    width: 100%;
+}
+
+.rich-editor .ql-editor figure.ql-image-caption figcaption {
+    margin-top: 0.5rem;
+    text-align: left;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #64748b;
+}
+
+/* --- Dialog keterangan gambar --- */
+.rich-editor-caption-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(15 23 42 / 0.55);
+    padding: 1rem;
+}
+
+.rich-editor-caption-box {
+    width: 100%;
+    max-width: 26rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 1.25rem;
+    box-shadow: 0 20px 45px rgb(15 23 42 / 0.25);
+}
+
+.rich-editor-caption-box label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.rich-editor-caption-box textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    resize: vertical;
+}
+
+.rich-editor-caption-box textarea:focus {
+    border-color: #dc2626;
+    outline: none;
+}
+
+.rich-editor-caption-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+}
+
+.rich-editor-caption-actions button {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rich-editor-caption-actions button:first-child {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+}
+
+.rich-editor-caption-actions .rich-editor-caption-save {
+    border: 1px solid #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
 /* --- Mode gelap --- */
 .dark .rich-editor .ql-toolbar.ql-snow {
     border-color: #334155;
@@ -137,6 +224,31 @@
 
 .dark .rich-editor .ql-editor a {
     color: #f87171;
+}
+
+.dark .rich-editor .ql-editor figure.ql-image-caption figcaption {
+    color: #94a3b8;
+}
+
+.dark .rich-editor-caption-box {
+    background: #0f172a;
+    box-shadow: 0 20px 45px rgb(0 0 0 / 0.55);
+}
+
+.dark .rich-editor-caption-box label {
+    color: #cbd5e1;
+}
+
+.dark .rich-editor-caption-box textarea {
+    border-color: #334155;
+    background: #0b1120;
+    color: #e2e8f0;
+}
+
+.dark .rich-editor-caption-actions button:first-child {
+    border-color: #334155;
+    background: #0b1120;
+    color: #cbd5e1;
 }
 
 .dark .rich-editor .ql-editor.ql-blank::before {
