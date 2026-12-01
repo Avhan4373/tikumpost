@@ -89,6 +89,13 @@
                     <img src="{{ Storage::disk('public')->url($article->featured_image) }}" class="mb-2 h-32 w-full rounded-lg object-cover">
                 @endif
                 <input type="file" name="featured_image" accept="image/*" class="w-full text-sm">
+
+                <label class="mb-1 mt-3 block text-xs font-medium text-slate-600">Keterangan Gambar</label>
+                <input type="text" name="featured_image_caption" maxlength="500"
+                    value="{{ old('featured_image_caption', $article->featured_image_caption) }}"
+                    placeholder="Contoh: Suasana rapat di Aula Sekretariat, Senin (30/11/2026) — Foto : Nama"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-red-500 focus:outline-none">
+                <p class="mt-1 text-xs text-slate-400">Opsional. Tampil kecil di bawah foto utama.</p>
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-white p-5">

@@ -18,7 +18,7 @@ class Article extends Model
 
     protected $fillable = [
         'user_id', 'category_id', 'title', 'slug', 'excerpt', 'body',
-        'featured_image', 'status', 'is_headline', 'views',
+        'featured_image', 'featured_image_caption', 'status', 'is_headline', 'views',
         'meta_title', 'meta_description', 'published_at',
     ];
 

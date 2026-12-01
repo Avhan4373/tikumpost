@@ -91,10 +91,13 @@
             </div>
 
             @if ($article->featured_image)
-                <figure class="mt-6" data-protected-content>
+                <figure class="article-figure mt-6" data-protected-content>
                     <x-img :path="$article->featured_image" :alt="$article->title"
                         sizes="(min-width: 1024px) 768px, 100vw" loading="eager" fetchpriority="high"
                         class="w-full rounded-2xl object-cover shadow-sm" draggable="false" />
+                    @if (filled($article->featured_image_caption))
+                        <figcaption>{{ $article->featured_image_caption }}</figcaption>
+                    @endif
                 </figure>
             @endif
 
