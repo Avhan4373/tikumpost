@@ -27,6 +27,15 @@ class HomeLayoutTest extends TestCase
             ->assertSee('hero-zoom', false);
     }
 
+    public function test_berita_terbaru_tidak_kosong_saat_artikel_kurang_dari_lima(): void
+    {
+        Article::factory()->create(['title' => 'Satu-satunya Berita Terbit']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('Belum ada berita.');
+    }
+
     public function test_strip_kategori_tampil_dengan_tautan_lihat_semua(): void
     {
         $category = Category::factory()->create(['name' => 'Nasional', 'slug' => 'nasional']);

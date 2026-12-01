@@ -17,8 +17,16 @@ class HomeController extends Controller
         $headline = Article::published()->with(['author', 'category'])
             ->orderByDesc('is_headline')->orderByDesc('published_at')->take(5)->get();
 
+        // "Berita Terbaru" menampilkan artikel di luar yang sudah dipakai hero.
+        // Saat jumlah artikel published belum melebihi isi hero, section ini
+        // akan kosong; pakai artikel terbaru sebagai isi agar tetap terisi.
         $latest = Article::published()->with(['author', 'category'])
-            ->orderByDesc('published_at')->skip(5)->take(6)->get();
+            ->whereNotIn('id', $headline->pluck('id'))
+            ->orderByDesc('published_at')->take(6)->get();
+
+        if ($latest->isEmpty()) {
+            $latest = $headline->take(6);
+        }
 
         $popular = Article::published()->with('category')
             ->orderByDesc('views')->take(5)->get();
