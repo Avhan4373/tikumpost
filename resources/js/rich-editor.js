@@ -299,6 +299,10 @@ const requestCaption = (initial = '') => new Promise((resolve) => {
     cancel.type = 'button';
     cancel.textContent = 'Batal';
 
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = 'Tanpa keterangan';
+
     const save = document.createElement('button');
     save.type = 'button';
     save.className = 'rich-editor-caption-save';
@@ -310,6 +314,7 @@ const requestCaption = (initial = '') => new Promise((resolve) => {
     };
 
     cancel.addEventListener('click', () => close(null));
+    skip.addEventListener('click', () => close(''));
     save.addEventListener('click', () => close(input.value.trim()));
     overlay.addEventListener('click', (event) => {
         if (event.target === overlay) {
@@ -317,7 +322,7 @@ const requestCaption = (initial = '') => new Promise((resolve) => {
         }
     });
 
-    actions.append(cancel, save);
+    actions.append(cancel, skip, save);
     box.append(label, input, actions);
     overlay.appendChild(box);
     document.body.appendChild(overlay);

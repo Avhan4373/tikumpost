@@ -42,7 +42,7 @@
     "isDynamicEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-DKAkSocP.css",
+    "file": "assets/app-Byt6DZeU.css",
     "name": "app",
     "names": [
       "app.css"
@@ -51,7 +51,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-apxV-lPG.js",
+    "file": "assets/app-C3X_2AWD.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -61,12 +61,12 @@
     ]
   },
   "resources/js/rich-editor.js": {
-    "file": "assets/rich-editor-I4WCXqhl.js",
+    "file": "assets/rich-editor-BGXqAaJD.js",
     "name": "rich-editor",
     "src": "resources/js/rich-editor.js",
     "isDynamicEntry": true,
     "css": [
-      "assets/rich-editor-DVtjfpLI.css"
+      "assets/rich-editor-D5UZeTVv.css"
     ]
   }
 }

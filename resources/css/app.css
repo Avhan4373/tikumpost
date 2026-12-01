@@ -915,7 +915,8 @@ html.dark .site-header-blue {
     color: #cbd5e1;
 }
 
-.dark .article-body figcaption {
+.dark .article-body figcaption,
+.dark .article-figure figcaption {
     color: #94a3b8;
 }
 

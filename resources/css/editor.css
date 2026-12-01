@@ -176,21 +176,18 @@
 }
 
 .rich-editor-caption-actions button {
+    border: 1px solid #cbd5e1;
     border-radius: 0.5rem;
     padding: 0.5rem 0.9rem;
     font-size: 0.875rem;
     font-weight: 600;
+    color: #475569;
+    background: #ffffff;
     cursor: pointer;
 }
 
-.rich-editor-caption-actions button:first-child {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #475569;
-}
-
 .rich-editor-caption-actions .rich-editor-caption-save {
-    border: 1px solid #dc2626;
+    border-color: #dc2626;
     background: #dc2626;
     color: #ffffff;
 }
@@ -245,10 +242,16 @@
     color: #e2e8f0;
 }
 
-.dark .rich-editor-caption-actions button:first-child {
+.dark .rich-editor-caption-actions button {
     border-color: #334155;
     background: #0b1120;
     color: #cbd5e1;
+}
+
+.dark .rich-editor-caption-actions .rich-editor-caption-save {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: #ffffff;
 }
 
 .dark .rich-editor .ql-editor.ql-blank::before {

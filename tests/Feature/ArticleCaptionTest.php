@@ -105,6 +105,17 @@ class ArticleCaptionTest extends TestCase
             ->assertSee('<figcaption>Foto kegiatan — Foto : Eki</figcaption>', false);
     }
 
+    public function test_keterangan_foto_utama_punya_warna_mode_gelap(): void
+    {
+        $css = file_get_contents(resource_path('css/app.css'));
+
+        $this->assertMatchesRegularExpression(
+            '/\.dark \.article-figure figcaption\s*{[^}]*color:/',
+            $css,
+            'Caption foto utama harus punya warna khusus mode gelap.',
+        );
+    }
+
     public function test_edit_mempertahankan_keterangan(): void
     {
         $article = Article::factory()->create(['featured_image_caption' => 'Keterangan lama']);
