@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Foto utama dan foto di isi artikel bisa diberi keterangan yang tampil seperti referensi (teks kecil, abu-abu, rata kiri).
+**Goal:** Foto utama dan foto di isi artikel bisa diberi keterangan yang tampil seperti referensi (teks kecil, abu-abu, rata tengah).
 
 **Architecture:** Keterangan gambar utama disimpan di kolom baru `articles.featured_image_caption` dan dirender sebagai `<figcaption>` di view publik. Keterangan gambar di isi artikel disimpan sebagai HTML `<figure>` di kolom `body` lewat custom Quill blot, sehingga tetap tampil tanpa JavaScript. Gaya visual disamakan lewat `app.css` (publik) dan `editor.css` (pratinjau editor).
 
@@ -18,7 +18,7 @@
 - Semua teks UI berbahasa Indonesia, mengikuti gaya form admin yang sudah ada.
 - Tidak mengubah alur upload gambar yang sudah ada (`storeImage`, route `admin.media.store`).
 - Ikuti pola Tailwind dan struktur Blade yang sudah dipakai; jangan refactor file di luar daftar.
-- Gaya keterangan mengikuti referensi: `font-size` ±0.8rem, warna `#64748b`, rata kiri, `line-height` 1.4.
+- Gaya keterangan mengikuti referensi: `font-size` ±0.8rem, warna `#64748b`, rata tengah, `line-height` 1.4.
 
 ## Review Focus
 
@@ -219,7 +219,7 @@ Di `resources/css/app.css`, ganti aturan `.article-body figcaption` menjadi gaya
 
 .article-body figcaption {
     margin-top: 0.5rem;
-    text-align: left;
+    text-align: center;
     font-size: 0.8rem;
     line-height: 1.4;
     color: #64748b;
@@ -231,7 +231,7 @@ Tambahkan juga aturan untuk figure di luar `.article-body` (foto utama):
 ```css
 .article-figure figcaption {
     margin-top: 0.5rem;
-    text-align: left;
+    text-align: center;
     font-size: 0.8rem;
     line-height: 1.4;
     color: #64748b;
@@ -450,7 +450,7 @@ Tambahkan di `resources/css/editor.css`:
 
 .rich-editor .ql-editor figure.ql-image-caption figcaption {
     margin-top: 0.5rem;
-    text-align: left;
+    text-align: center;
     font-size: 0.8rem;
     line-height: 1.4;
     color: #64748b;

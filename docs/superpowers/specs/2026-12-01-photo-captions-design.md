@@ -6,14 +6,14 @@ Status: disetujui
 ## Intent
 
 Foto pada artikel kabarkita belum bisa diberi keterangan. Referensi
-(umbaran.id) menampilkan keterangan kecil, abu-abu, rata kiri di bawah
+(umbaran.id) menampilkan keterangan kecil, abu-abu, rata tengah di bawah
 foto — baik untuk foto utama maupun foto di dalam isi artikel.
 
 ## Goals
 
 - Gambar utama artikel punya keterangan opsional yang diisi dari form admin.
 - Gambar yang disisipkan lewat editor isi artikel punya keterangan opsional.
-- Tampilan keterangan mengikuti referensi: teks kecil, abu-abu, rata kiri,
+- Tampilan keterangan mengikuti referensi: teks kecil, abu-abu, rata tengah,
   jarak tipis di bawah gambar.
 - Keterangan ikut tersimpan di data artikel, tampil tanpa JavaScript di
   halaman publik.
@@ -63,7 +63,7 @@ foto — baik untuk foto utama maupun foto di dalam isi artikel.
 - `public/article.blade.php`: bungkus foto utama dalam `<figure>`; render
   `<figcaption>` hanya bila caption terisi.
 - `app.css`: `.article-body figcaption` disesuaikan ke gaya referensi
-  (0.8rem, `#64748b`, rata kiri, line-height 1.4); figure tanpa margin ganda.
+  (0.8rem, `#64748b`, rata tengah, line-height 1.4); figure tanpa margin ganda.
 
 ### Editor
 

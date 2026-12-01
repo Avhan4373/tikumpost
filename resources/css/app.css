@@ -188,7 +188,7 @@
     .article-body figcaption,
     .article-figure figcaption {
         margin-top: 0.5rem;
-        text-align: left;
+        text-align: center;
         font-size: 0.8rem;
         line-height: 1.4;
         color: #64748b;
