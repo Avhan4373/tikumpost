@@ -4,6 +4,44 @@ import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 import '../css/editor.css';
 
+// Blot gambar + keterangan. Disimpan sebagai <figure> agar keterangan tetap
+// tampil di halaman publik tanpa JavaScript dan tidak lepas dari gambarnya.
+const BlockEmbed = Quill.import('blots/block/embed');
+
+class ImageCaptionBlot extends BlockEmbed {
+    static blotName = 'imageCaption';
+    static tagName = 'figure';
+    static className = 'ql-image-caption';
+
+    static create({ src, caption }) {
+        const node = super.create();
+        node.classList.add('article-figure');
+
+        const img = document.createElement('img');
+        img.setAttribute('src', src);
+        node.appendChild(img);
+
+        const text = (caption ?? '').trim();
+
+        if (text !== '') {
+            const figcaption = document.createElement('figcaption');
+            figcaption.textContent = text;
+            node.appendChild(figcaption);
+        }
+
+        return node;
+    }
+
+    static value(node) {
+        return {
+            src: node.querySelector('img')?.getAttribute('src') ?? '',
+            caption: node.querySelector('figcaption')?.textContent ?? '',
+        };
+    }
+}
+
+Quill.register(ImageCaptionBlot, true);
+
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 // Dimensi maksimum gambar yang disisipkan ke artikel. Gambar yang lebih besar
@@ -194,6 +232,33 @@ const setupEditor = (root) => {
         }
     });
 
+    // Klik dua kali gambar untuk mengubah keterangannya.
+    quill.root.addEventListener('dblclick', async (event) => {
+        const figure = event.target.closest('figure.ql-image-caption');
+
+        if (!figure) {
+            return;
+        }
+
+        const blot = quill.scroll.find(figure);
+
+        if (!blot) {
+            return;
+        }
+
+        const current = ImageCaptionBlot.value(figure);
+        const caption = await requestCaption(current.caption);
+
+        if (caption === null) {
+            return;
+        }
+
+        const index = quill.getIndex(blot);
+        quill.deleteText(index, 1, 'user');
+        quill.insertEmbed(index, 'imageCaption', { src: current.src, caption }, 'user');
+        quill.setSelection(index + 1, 0, 'user');
+    });
+
     sync();
 
     form.addEventListener('submit', (event) => {
@@ -210,6 +275,59 @@ const setupEditor = (root) => {
         quill.focus();
     });
 };
+
+const requestCaption = (initial = '') => new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.className = 'rich-editor-caption-overlay';
+
+    const box = document.createElement('div');
+    box.className = 'rich-editor-caption-box';
+
+    const label = document.createElement('label');
+    label.textContent = 'Keterangan gambar (opsional)';
+
+    const input = document.createElement('textarea');
+    input.rows = 3;
+    input.value = initial;
+    input.maxLength = 500;
+    input.placeholder = 'Contoh: Suasana rapat — Foto : Nama';
+
+    const actions = document.createElement('div');
+    actions.className = 'rich-editor-caption-actions';
+
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.textContent = 'Batal';
+
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = 'Tanpa keterangan';
+
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'rich-editor-caption-save';
+    save.textContent = 'Simpan';
+
+    const close = (value) => {
+        overlay.remove();
+        resolve(value);
+    };
+
+    cancel.addEventListener('click', () => close(null));
+    skip.addEventListener('click', () => close(''));
+    save.addEventListener('click', () => close(input.value.trim()));
+    overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) {
+            close(null);
+        }
+    });
+
+    actions.append(cancel, skip, save);
+    box.append(label, input, actions);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    input.focus();
+});
 
 const pickImage = ({ uploadUrl, maxBytes, quill, onError }) => {
     if (!uploadUrl) {
@@ -277,7 +395,13 @@ const pickImage = ({ uploadUrl, maxBytes, quill, onError }) => {
             }
 
             const range = quill.getSelection(true) ?? { index: quill.getLength(), length: 0 };
-            quill.insertEmbed(range.index, 'image', data.url, 'user');
+            const caption = await requestCaption('');
+
+            if (caption === null) {
+                return;
+            }
+
+            quill.insertEmbed(range.index, 'imageCaption', { src: data.url, caption }, 'user');
             quill.setSelection(range.index + 1, 0, 'user');
         } catch (error) {
             onError(error.message || 'Gagal mengunggah gambar.');

@@ -20,6 +20,7 @@ class StoreArticleRequest extends FormRequest
             'category_id' => ['nullable', 'exists:categories,id'],
             'body' => ['required', 'string'],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'featured_image_caption' => ['nullable', 'string', 'max:500'],
             'status' => ['required', Rule::enum(ArticleStatus::class)],
             'is_headline' => ['boolean'],
             'meta_title' => ['nullable', 'string', 'max:200'],
@@ -36,6 +37,7 @@ class StoreArticleRequest extends FormRequest
             'title.required' => 'Judul artikel wajib diisi.',
             'body.required' => 'Isi artikel wajib diisi.',
             'featured_image.image' => 'Gambar utama harus berupa file gambar.',
+            'featured_image_caption.max' => 'Keterangan gambar maksimal 500 karakter.',
         ];
     }
 }
